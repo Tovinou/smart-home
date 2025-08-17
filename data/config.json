@@ -1,0 +1,60 @@
+{
+  "device": {
+    "id": "smart_env_monitor_001",
+    "name": "Smart Environment Monitor",
+    "version": "2.0.0",
+    "location": "Office"
+  },
+  "wifi": {
+    "ssid": "YOUR_WIFI_SSID",
+    "password": "YOUR_WIFI_PASSWORD",
+    "timeout_ms": 20000
+  },
+  "mqtt": {
+    "broker": "your-mqtt-broker.com",
+    "port": 1883,
+    "username": "your_username",
+    "password": "your_password",
+    "keepalive": 60,
+    "qos": 1
+  },
+  "sensors": {
+    "measurement_interval_ms": 30000,
+    "calibration": {
+      "temperature_offset": 0.0,
+      "humidity_offset": 0.0,
+      "pressure_offset": 0.0,
+      "light_offset": 0.0
+    }
+  },
+  "thresholds": {
+    "temperature": {
+      "min": 5.0,
+      "max": 35.0
+    },
+    "humidity": {
+      "min": 20.0,
+      "max": 80.0
+    },
+    "pressure": {
+      "min": 900.0,
+      "max": 1100.0
+    },
+    "light": {
+      "min": 10.0,
+      "max": 50000.0
+    }
+  },
+  "power": {
+    "sleep_interval_sec": 300,
+    "idle_timeout_sec": 1800,
+    "low_battery_threshold": 3.3,
+    "critical_battery_threshold": 3.0
+  },
+  "debug": {
+    "serial_enabled": true,
+    "sensor_readings": true,
+    "mqtt_messages": true,
+    "power_status": true
+  }
+}

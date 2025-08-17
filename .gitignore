@@ -35,5 +35,14 @@ Certificates and keys (security)
 *.p12
 
 Configuration files with sensitive data
-include/config.h
-data/config.json
+# Note: config files contain template values and are safe to include
+# include/config.h
+# data/config.json
+
+   # Exclude real config files
+   include/config.h
+   data/config.json
+   
+   # But include template files
+   !include/config.h.template
+   !data/config.json.template

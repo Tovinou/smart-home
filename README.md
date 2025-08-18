@@ -1,20 +1,23 @@
-Smart Environment Monitor
+# Smart Environment Monitor
 
 A robust IoT environmental monitoring system built with ESP32 using Arduino framework and PlatformIO, featuring BME280 and BH1750 sensors for comprehensive environmental data collection.
 
-Features
-- Multi-sensor Data Collection: Temperature, humidity, pressure, and light intensity
-- Modular C++ Architecture: Object-oriented design with separate classes for BME280 and BH1750 sensors
-- Advanced Data Processing: Real-time filtering, validation, and local storage with moving averages
-- Cloud Connectivity: Secure MQTT communication with major IoT platforms
-- Power Management: Intelligent deep sleep modes for extended battery life
-- Real-time Alerts: Configurable thresholds with LED indicators and cloud notifications
-- Remote Management: Cloud-based device control and configuration
-- Data Visualization: JSON-formatted telemetry for easy integration
-- Comprehensive Testing: Modular test suite with Unity framework
+## Features
 
-Architecture
+- **Multi-sensor Data Collection**: Temperature, humidity, pressure, and light intensity
+- **Modular C++ Architecture**: Object-oriented design with separate classes for BME280 and BH1750 sensors
+- **Advanced Data Processing**: Real-time filtering, validation, and local storage with moving averages
+- **Cloud Connectivity**: Secure MQTT communication with major IoT platforms
+- **Power Management**: Intelligent deep sleep modes for extended battery life
+- **Real-time Alerts**: Configurable thresholds with LED indicators and cloud notifications
+- **Remote Management**: Cloud-based device control and configuration
+- **Data Visualization**: JSON-formatted telemetry for easy integration
+- **Comprehensive Testing**: Modular test suite with Unity framework
+
+## Architecture
+
 The system follows a modular C++ design with clear separation of concerns:
+
 ├── src/
 │   └── main.cpp              # Main application entry point
 ├── lib/
@@ -37,15 +40,17 @@ The system follows a modular C++ design with clear separation of concerns:
 └── data/
     └── config.json           # Runtime configuration
 
-Data Processing Pipeline
-   1. Sensor Reading: Individual sensor classes collect raw data
-   2. Data Validation: Quality assessment and outlier detection
-   3. Filtering: Moving average filters for noise reduction
-   4. Local Storage: Circular buffer with up to 100 readings
-   5. Threshold Monitoring: Configurable limits with violation detection
-   6. Cloud Transmission: Processed data sent via MQTT
+### Data Processing Pipeline
 
-Hardware Requirements
+1. **Sensor Reading**: Individual sensor classes collect raw data
+2. **Data Validation**: Quality assessment and outlier detection
+3. **Filtering**: Moving average filters for noise reduction
+4. **Local Storage**: Circular buffer with up to 100 readings
+5. **Threshold Monitoring**: Configurable limits with violation detection
+6. **Cloud Transmission**: Processed data sent via MQTT
+
+## Hardware Requirements
+
 - ESP32-WROOM-32 development board
 - BME280 sensor (I2C interface)
 - BH1750 light sensor (I2C interface)
@@ -53,7 +58,8 @@ Hardware Requirements
 - Li-Po battery (optional, for portable operation)
 - Pull-up resistors (4.7kΩ) for I2C lines
 
-Pin Configuration
+## Pin Configuration
+
 | Component | ESP32 Pin | Description |
 |-----------|-----------|-------------|
 | BME280 SDA | GPIO 21 | I2C Data Line |
@@ -65,20 +71,25 @@ Pin Configuration
 | Wake-up Button | GPIO 0 | Deep sleep wake-up trigger |
 | Battery Monitor | ADC1_CH0 | Battery voltage measurement |
 
-Software Setup
-  Prerequisites
-    1. Install PlatformIO IDE or PlatformIO Core
-    2. Install ESP32 platform for PlatformIO
-    3. Clone this repository
+## Software Setup
 
-Project Structure
+### Prerequisites
+
+1. Install PlatformIO IDE or PlatformIO Core
+2. Install ESP32 platform for PlatformIO
+3. Clone this repository
+
+### Project Structure
+
 The modular C++ design allows for easy maintenance and testing:
-   - Sensor Classes: Independent BME280_Sensor and BH1750_Sensor classes
-   - DataProcessor: Centralized data handling with filtering and validation
-   - Manager Classes: Unified interfaces for sensors, connectivity, and power
-   - Test Suite: Comprehensive testing for each class and integration scenarios
 
-Configuration
+- **Sensor Classes**: Independent BME280_Sensor and BH1750_Sensor classes
+- **DataProcessor**: Centralized data handling with filtering and validation
+- **Manager Classes**: Unified interfaces for sensors, connectivity, and power
+- **Test Suite**: Comprehensive testing for each class and integration scenarios
+
+### Configuration
+
 1. Update WiFi credentials in `include/config.h`:
    #define WIFI_SSID "Your_WiFi_Network"
    #define WIFI_PASSWORD "Your_WiFi_Password"
@@ -96,49 +107,49 @@ Configuration
    #define HUMIDITY_THRESHOLD_LOW 20.0  // %
    #define LIGHT_THRESHOLD_LOW 10.0     // lux
 
-Building and Uploading
+### Building and Uploading
+
 bash
- Build the project
+# Build the project
 pio run
 
-Upload to ESP32
- pio run --target upload
+# Upload to ESP32
+pio run --target upload
 
-Monitor serial output
- pio device monitor
+# Monitor serial output
+pio device monitor
 
-Run tests
- pio test
+# Run tests
+pio test
 
-Clean build files
- pio run --target clean
+# Clean build files
+pio run --target clean
 
-Cloud Platform Integration
+## Cloud Platform Integration
 
-AWS IoT Core
-   1. Create an IoT Thing in AWS IoT Console
-   2. Download certificates and keys
-   3. Update MQTT configuration:
+### AWS IoT Core
+
+1. Create an IoT Thing in AWS IoT Console
+2. Download certificates and keys
+3. Update MQTT configuration:
    #define USE_AWS_IOT
    #define MQTT_BROKER_URL "ssl://your-endpoint.iot.region.amazonaws.com:8883"
 
-Google Cloud IoT Core
+### Google Cloud IoT Core
+
 1. Create a device registry and device
 2. Generate JWT tokens for authentication
 3. Update configuration:
    #define USE_GOOGLE_CLOUD_IOT
    #define MQTT_BROKER_URL "ssl://mqtt.googleapis.com:8883"
-   \`\`\`
 
 ### Azure IoT Hub
 
 1. Create an IoT Hub and device identity
 2. Get connection string
 3. Update configuration:
-   \`\`\`cpp
    #define USE_AZURE_IOT
    #define MQTT_BROKER_URL "ssl://your-hub.azure-devices.net:8883"
-   \`\`\`
 
 ## MQTT Topics
 
@@ -156,7 +167,7 @@ Google Cloud IoT Core
 ### Sample Messages
 
 #### Telemetry Data
-\`\`\`json
+json
 {
   "device_id": "smart_env_monitor_001",
   "timestamp": 1640995200000,
@@ -165,10 +176,9 @@ Google Cloud IoT Core
   "pressure": 1013.25,
   "light_intensity": 450.0
 }
-\`\`\`
 
 #### Alert Message
-\`\`\`json
+json
 {
   "device_id": "smart_env_monitor_001",
   "timestamp": 1640995200000,
@@ -178,41 +188,36 @@ Google Cloud IoT Core
   "pressure": 1013.25,
   "light_intensity": 5.0
 }
-\`\`\`
 
 ## Remote Commands
 
 Send commands via MQTT to control the device:
 
 ### Get Device Status
-\`\`\`json
+json
 {
   "command": "get_status"
 }
-\`\`\`
 
 ### Set Sleep Interval
-\`\`\`json
+json
 {
   "command": "set_sleep_interval",
   "interval": 600
 }
-\`\`\`
 
 ### Restart Device
-\`\`\`json
+json
 {
   "command": "restart"
 }
-\`\`\`
 
 ### Enter Deep Sleep
-\`\`\`json
+json
 {
   "command": "deep_sleep",
   "duration": 3600
 }
-\`\`\`
 
 ## Power Management
 
@@ -259,7 +264,7 @@ The project includes a comprehensive test suite using the Unity framework:
 
 ### Running Tests
 
-\`\`\`bash
+bash
 # Build and run all tests
 pio test
 
@@ -271,7 +276,6 @@ pio test -v
 
 # Run specific test files
 pio test --filter "test_bme280"
-\`\`\`
 
 ### Test Coverage
 
@@ -315,7 +319,7 @@ pio test --filter "test_bme280"
 
 ### Debug Commands
 
-\`\`\`bash
+bash
 # Monitor serial output with filtering
 pio device monitor --filter esp32_exception_decoder
 
@@ -327,7 +331,6 @@ pio lib list
 
 # Clean and rebuild
 pio run --target clean && pio run
-\`\`\`
 
 ## PlatformIO Configuration
 
